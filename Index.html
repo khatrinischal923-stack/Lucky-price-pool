@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUCKY PRIZE POOL — Nepal 🇳🇵 & India 🇮🇳 Official Draw</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #070b14; color: #f8fafc; }
+    .gold-gradient { background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%); }
+    .glass-card { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .pulse-ring { animation: pulseRing 2s infinite; }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
+      70% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-40 glass-card border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl gold-gradient flex items-center justify-center text-slate-950 font-extrabold text-lg shadow-lg">L</div>
+        <div>
+          <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-white leading-none">LUCKY PRIZE POOL</h1>
+          <p class="text-[11px] text-amber-400 font-medium mt-0.5">🇳🇵 Nepal & 🇮🇳 India Official Pool</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openChat()" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-semibold hover:bg-emerald-500/25 transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Chat Admin
+        </button>
+        <button onclick="openAdminModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 border border-slate-700 text-xs font-semibold hover:bg-slate-700 transition">
+          Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl glass-card p-6 sm:p-8 border border-amber-500/25">
+      <div class="absolute -right-16 -top-16 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold">
+            ⚡ Auto-Draw triggers at 20,000 Users
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+            Win Up to <span class="text-amber-400">NRS 10,00,000</span> in the 20,000 Pool!
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Entry Fee: <strong class="text-white">NRS 300</strong> (~₹188 INR) per seat. No banking details stored online — reserve your seat and verify directly with Admin via Live Chat.
+          </p>
+          <div class="pt-1 flex flex-wrap gap-3">
+            <button onclick="document.getElementById('bookingSection').scrollIntoView({behavior:'smooth'})" class="px-5 py-2.5 rounded-xl gold-gradient text-slate-950 font-bold text-sm shadow-lg hover:opacity-95 transition pulse-ring">
+              Book Seat Now (NRS 300)
+            </button>
+            <button onclick="openChat()" class="px-4 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 font-semibold text-sm hover:bg-slate-800 transition">
+              💬 Verify with Admin
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Pool Progress Card -->
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 lg:w-80 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Live Pool Capacity</span>
+            <span id="poolStatusBadge" class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/20 text-emerald-400">OPEN</span>
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between mb-1.5">
+              <span id="userCountDisplay" class="text-2xl font-extrabold text-white">19,995</span>
+              <span class="text-xs text-slate-400 font-medium">/ 20,000 Users</span>
+            </div>
+            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+              <div id="progressBar" class="h-full gold-gradient rounded-full transition-all duration-500" style="width: 99.97%"></div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-slate-800/80">
+            <span>Remaining Seats:</span>
+            <span id="remainingSeats" class="font-bold text-amber-400">5 Seats Left</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prize Breakdown (16 Lakh Total) -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="glass-card rounded-2xl p-5 border-amber-500/40 relative overflow-hidden">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">🥇 1st Prize (Grand Winner)</div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-white">NRS 10,00,000</div>
+        <div class="text-xs text-slate-400 mt-1">10 Lakh NPR • ~₹6,25,000 INR</div>
+      </div>
+      <div class="glass-card rounded-2xl p-5 border-slate-700/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">🥈 2nd Prize (Runner-Up)</div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-white">NRS 5,00,000</div>
+        <div class="text-xs text-slate-400 mt-1">5 Lakh NPR • ~₹3,12,500 INR</div>
+      </div>
+      <div class="glass-card rounded-2xl p-5 border-orange-500/30">
+        <div class="text-xs font-bold uppercase tracking-wider text-orange-400 mb-1">🥉 3rd Prize (Third Place)</div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-white">NRS 1,00,000</div>
+        <div class="text-xs text-slate-400 mt-1">1 Lakh NPR • ~₹62,500 INR</div>
+      </div>
+    </section>
+
+    <!-- Auto-Selected Winners Banner (Hidden until 20,000 reached) -->
+    <section id="winnersSection" class="hidden rounded-2xl bg-gradient-to-r from-amber-500/20 via-slate-900 to-emerald-500/20 border border-amber-400/50 p-6 space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div>
+          <span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold uppercase">🎉 20,000 Users Reached — Official Auto-Draw Result</span>
+          <h3 class="text-xl font-extrabold text-white mt-2">Congratulations to Our 3 Auto-Selected Winners!</h3>
+        </div>
+      </div>
+      <div id="winnersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Booking & My Tickets Grid -->
+    <div id="bookingSection" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Seat Booking Form -->
+      <div class="lg:col-span-7 glass-card rounded-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold text-white">Reserve Your Lucky Seat</h3>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-800 text-amber-400">Fee: NRS 300</span>
+        </div>
+        <form id="bookingForm" onsubmit="bookSeat(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name</label>
+              <input id="playerName" type="text" required placeholder="e.g. Nischal Khatri" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Country</label>
+              <select id="playerCountry" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-400">
+                <option value="Nepal 🇳🇵">Nepal 🇳🇵 (NRS 300)</option>
+                <option value="India 🇮🇳">India 🇮🇳 (~₹188 INR)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Phone / WhatsApp Number</label>
+              <input id="playerPhone" type="tel" required placeholder="+977 98XXXXXXXX / +91 XXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">City / District</label>
+              <input id="playerCity" type="text" required placeholder="e.g. Kathmandu / Delhi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-400">
+            🔒 <strong class="text-slate-200">Zero Banking Details Online:</strong> After generating your Ticket ID, click <strong class="text-emerald-400">Chat Admin</strong> to confirm your seat directly.
+          </div>
+          <button type="submit" id="bookBtn" class="w-full py-3 rounded-xl gold-gradient text-slate-950 font-extrabold text-sm shadow-lg hover:opacity-95 transition">
+            Generate Ticket & Reserve Seat (NRS 300)
+          </button>
+        </form>
+      </div>
+
+      <!-- Recent Tickets & My Bookings -->
+      <div class="lg:col-span-5 glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-white">Live Participant Feed</h3>
+            <span class="text-[11px] text-emerald-400 font-semibold">● Real-time Pool</span>
+          </div>
+          <div id="ticketList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+        </div>
+        <div class="pt-3 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+          <span>Auto-Draw at 20,000 Seats</span>
+          <span class="text-amber-400 font-semibold">Total Prize: NRS 16,00,000</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Live Chat Drawer / Modal -->
+  <div id="chatModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl overflow-hidden shadow-2xl flex flex-col h-[480px]">
+      <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <div>
+            <h4 class="text-sm font-bold text-white">Official Pool Admin Chat</h4>
+            <p class="text-[11px] text-slate-400">Ticket Verification & Support</p>
+          </div>
+        </div>
+        <button onclick="closeChat()" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+      <div id="chatMessages" class="flex-1 p-4 overflow-y-auto space-y-3 text-sm"></div>
+      <form onsubmit="sendUserMessage(event)" class="p-3 bg-slate-950 border-t border-slate-800 flex gap-2">
+        <input id="chatInput" type="text" required placeholder="Type your Ticket ID or message..." class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-400" />
+        <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-slate-950 font-bold text-xs">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+        <h4 class="text-base font-extrabold text-amber-400">🛡️ Admin Control Panel</h4>
+        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="adminLoginBox" class="p-6 space-y-4">
+        <p class="text-xs text-slate-300">Enter Admin PIN (Default PIN: <strong class="text-amber-400">1234</strong>)</p>
+        <div class="flex gap-2">
+          <input id="adminPinInput" type="password" placeholder="Enter PIN (1234)" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
+          <button onclick="verifyAdminPin()" class="px-5 py-2 rounded-xl gold-gradient text-slate-950 font-bold text-sm">Unlock</button>
+        </div>
+      </div>
+
+      <!-- Admin Dashboard Content -->
+      <div id="adminDashboard" class="hidden p-5 overflow-y-auto space-y-5">
+        <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h5 class="text-sm font-bold text-white">20,000 User Auto-Draw Trigger</h5>
+            <p class="text-xs text-slate-300">Fill remaining seats to 20,000 to automatically pick 3 winners.</p>
+          </div>
+          <button onclick="simulateFullPool()" class="px-4 py-2 rounded-xl gold-gradient text-slate-950 font-extrabold text-xs whitespace-nowrap">
+            ⚡ Fill to 20,000 & Auto-Draw
+          </button>
+        </div>
+
+        <!-- Approve Tickets -->
+        <div class="space-y-2">
+          <h5 class="text-xs font-bold uppercase tracking-wider text-slate-400">Recent Tickets (Click to Approve)</h5>
+          <div id="adminTicketList" class="space-y-2 max-h-40 overflow-y-auto"></div>
+        </div>
+
+        <!-- Admin Chat Reply -->
+        <div class="space-y-2">
+          <h5 class="text-xs font-bold uppercase tracking-wider text-slate-400">Reply to User Live Chat</h5>
+          <form onsubmit="sendAdminReply(event)" class="flex gap-2">
+            <input id="adminReplyInput" type="text" required placeholder="Write reply as Admin..." class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Reply</button>
+          </form>
+        </div>
+
+        <div class="pt-2 border-t border-slate-800 flex justify-between items-center">
+          <button onclick="resetDemoPool()" class="text-xs text-rose-400 hover:underline">Reset Pool to 19,995</button>
+          <span class="text-[11px] text-slate-500">LUCKY PRIZE POOL v1.0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TARGET_USERS = 20000;
+    const DEFAULT_STATE = {
+      totalUsers: 19995,
+      winners: null,
+      tickets: [
+        { id: 'LPP-19995', name: 'Aarav Sharma', country: 'Nepal 🇳🇵', city: 'Kathmandu', status: 'Approved' },
+        { id: 'LPP-19994', name: 'Rohan Verma', country: 'India 🇮🇳', city: 'Patna', status: 'Approved' },
+        { id: 'LPP-19993', name: 'Sita Gurung', country: 'Nepal 🇳🇵', city: 'Pokhara', status: 'Approved' },
+        { id: 'LPP-19992', name: 'Vikram Singh', country: 'India 🇮🇳', city: 'Lucknow', status: 'Approved' },
+        { id: 'LPP-19991', name: 'Bikash Thapa', country: 'Nepal 🇳🇵', city: 'Biratnagar', status: 'Approved' }
+      ],
+      messages: [
+        { sender: 'admin', text: 'Namaste! Welcome to LUCKY PRIZE POOL (Nepal & India). Reserve your seat for NRS 300 and share your Ticket ID here for approval.' }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem('lpp_state_v1')) || DEFAULT_STATE;
+
+    function saveState() {
+      localStorage.setItem('lpp_state_v1', JSON.stringify(state));
+      renderAll();
+    }
+
+    function renderAll() {
+      const count = Math.min(state.totalUsers, TARGET_USERS);
+      const remaining = Math.max(0, TARGET_USERS - count);
+      const pct = ((count / TARGET_USERS) * 100).toFixed(2);
+
+      document.getElementById('userCountDisplay').textContent = count.toLocaleString();
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('remainingSeats').textContent = remaining === 0 ? 'POOL FULL (20,000)' : `${remaining.toLocaleString()} Seats Left`;
+
+      const badge = document.getElementById('poolStatusBadge');
+      const bookBtn = document.getElementById('bookBtn');
+      if (count >= TARGET_USERS) {
+        badge.textContent = 'DRAW COMPLETED';
+        badge.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-amber-400';
+        bookBtn.disabled = true;
+        bookBtn.textContent = 'Pool Full (20,000 / 20,000 Reached)';
+        bookBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        badge.textContent = 'OPEN';
+        badge.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/20 text-emerald-400';
+        bookBtn.disabled = false;
+        bookBtn.textContent = 'Generate Ticket & Reserve Seat (NRS 300)';
+        bookBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+
+      // Render Ticket List
+      const ticketList = document.getElementById('ticketList');
+      ticketList.innerHTML = state.tickets.slice(0, 12).map(t => `
+        <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800/90 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold text-white">${t.name} <span class="text-slate-400 font-normal">(${t.country})</span></div>
+            <div class="text-[11px] text-amber-400 font-mono mt-0.5">${t.id} • ${t.city}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded text-[10px] font-bold ${t.status === 'Approved' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-300'}">
+            ${t.status}
+          </span>
+        </div>
+      `).join('');
+
+      // Admin Ticket List
+      const adminTicketList = document.getElementById('adminTicketList');
+      if (adminTicketList) {
+        adminTicketList.innerHTML = state.tickets.slice(0, 10).map((t, idx) => `
+          <div class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between text-xs">
+            <span><strong class="text-amber-400">${t.id}</strong> — ${t.name} (${t.status})</span>
+            ${t.status !== 'Approved' ? `<button onclick="approveTicket(${idx})" class="px-2.5 py-1 rounded bg-emerald-500 text-slate-950 font-bold text-[11px]">Approve</button>` : '<span class="text-emerald-400 text-[11px]">✓ Verified</span>'}
+          </div>
+        `).join('');
+      }
+
+      // Winners Section
+      const winnersSection = document.getElementById('winnersSection');
+      if (state.winners && state.winners.length === 3) {
+        winnersSection.classList.remove('hidden');
+        const prizes = [
+          { rank: '🥇 1st Prize', amount: 'NRS 10,00,000' },
+          { rank: '🥈 2nd Prize', amount: 'NRS 5,00,000' },
+          { rank: '🥉 3rd Prize', amount: 'NRS 1,00,000' }
+        ];
+        document.getElementById('winnersGrid').innerHTML = state.winners.map((w, i) => `
+          <div class="p-4 rounded-xl bg-slate-950/90 border border-amber-400/40">
+            <div class="text-xs font-bold text-amber-400">${prizes[i].rank} — ${prizes[i].amount}</div>
+            <div class="text-base font-extrabold text-white mt-1">${w.name}</div>
+            <div class="text-xs text-slate-300 mt-0.5">Ticket: <span class="font-mono text-emerald-400">${w.id}</span> • ${w.country}</div>
+          </div>
+        `).join('');
+      } else {
+        winnersSection.classList.add('hidden');
+      }
+
+      renderChat();
+    }
+
+    function bookSeat(e) {
+      e.preventDefault();
+      if (state.totalUsers >= TARGET_USERS) return;
+
+      const name = document.getElementById('playerName').value.trim();
+      const country = document.getElementById('playerCountry').value;
+      const city = document.getElementById('playerCity').value.trim();
+
+      state.totalUsers += 1;
+      const newTicket = {
+        id: 'LPP-' + String(state.totalUsers).padStart(5, '0'),
+        name,
+        country,
+        city,
+        status: 'Pending Admin Chat'
+      };
+
+      state.tickets.unshift(newTicket);
+      state.messages.push({
+        sender: 'user',
+        text: `Hi Admin! I just reserved Ticket ${newTicket.id} (${name}, ${country}). Please verify my seat.`
+      });
+
+      document.getElementById('bookingForm').reset();
+      checkAutoDraw();
+      saveState();
+      openChat();
+    }
+
+    function checkAutoDraw() {
+      if (state.totalUsers >= TARGET_USERS && !state.winners) {
+        const sampleNames = [
+          { name: 'Prakash Adhikari', country: 'Nepal 🇳🇵' },
+          { name: 'Anjali Kumari', country: 'India 🇮🇳' },
+          { name: 'Suman Rai', country: 'Nepal 🇳🇵' },
+          { name: 'Rahul Yadav', country: 'India 🇮🇳' },
+          { name: 'Nabin Shrestha', country: 'Nepal 🇳🇵' }
+        ];
+        const poolCandidates = [...state.tickets];
+        while (poolCandidates.length < 10) {
+          const randNum = Math.floor(10000 + Math.random() * 9990);
+          const pick = sampleNames[Math.floor(Math.random() * sampleNames.length)];
+          poolCandidates.push({ id: 'LPP-' + randNum, name: pick.name, country: pick.country });
+        }
+        const shuffled = poolCandidates.sort(() => 0.5 - Math.random());
+        state.winners = shuffled.slice(0, 3);
+      }
+    }
+
+    function simulateFullPool() {
+      const samplePool = [
+        { name: 'Kiran Tamang', country: 'Nepal 🇳🇵', city: 'Lalitpur' },
+        { name: 'Amitabh Das', country: 'India 🇮🇳', city: 'Kolkata' },
+        { name: 'Deepak Karki', country: 'Nepal 🇳🇵', city: 'Butwal' },
+        { name: 'Priya Nair', country: 'India 🇮🇳', city: 'Mumbai' },
+        { name: 'Sandip Joshi', country: 'Nepal 🇳🇵', city: 'Dhangadhi' }
+      ];
+      while (state.totalUsers < TARGET_USERS) {
+        state.totalUsers += 1;
+        const p = samplePool[state.totalUsers % samplePool.length];
+        state.tickets.unshift({
+          id: 'LPP-' + String(state.totalUsers).padStart(5, '0'),
+          name: p.name,
+          country: p.country,
+          city: p.city,
+          status: 'Approved'
+        });
+      }
+      checkAutoDraw();
+      saveState();
+    }
+
+    function approveTicket(idx) {
+      state.tickets[idx].status = 'Approved';
+      saveState();
+    }
+
+    function resetDemoPool() {
+      localStorage.removeItem('lpp_state_v1');
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+    }
+
+    // Chat Functions
+    function openChat() { document.getElementById('chatModal').classList.remove('hidden'); renderChat(); }
+    function closeChat() { document.getElementById('chatModal').classList.add('hidden'); }
+    function renderChat() {
+      const box = document.getElementById('chatMessages');
+      box.innerHTML = state.messages.map(m => `
+        <div class="flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[80%] px-3.5 py-2 rounded-2xl text-xs leading-relaxed ${m.sender === 'user' ? 'bg-amber-400 text-slate-950 font-semibold' : 'bg-slate-800 text-slate-100'}">
+            ${m.text}
+          </div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+    function sendUserMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      if (!input.value.trim()) return;
+      state.messages.push({ sender: 'user', text: input.value.trim() });
+      input.value = '';
+      saveState();
+    }
+    function sendAdminReply(e) {
+      e.preventDefault();
+      const input = document.getElementById('adminReplyInput');
+      if (!input.value.trim()) return;
+      state.messages.push({ sender: 'admin', text: input.value.trim() });
+      input.value = '';
+      saveState();
+    }
+
+    // Admin Functions
+    function openAdminModal() { document.getElementById('adminModal').classList.remove('hidden'); }
+    function closeAdminModal() { document.getElementById('adminModal').classList.add('hidden'); }
+    function verifyAdminPin() {
+      if (document.getElementById('adminPinInput').value === '1234') {
+        document.getElementById('adminLoginBox').classList.add('hidden');
+        document.getElementById('adminDashboard').classList.remove('hidden');
+        renderAll();
+      } else {
+        alert('Incorrect PIN! Use 1234');
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
